@@ -1,0 +1,123 @@
+/*
+ * Colours of code while editing. For each kind of word, the first of these that exists:
+ *   1. the colour picked on the plugin's settings page (--jmlh-*, one for light and one for dark)
+ *   2. --vault-code-*, for a CSS snippet that wants to colour the editor apart from Reading view
+ *   3. --code-*, the colour your theme uses in Reading view
+ *   4. a fixed colour
+ */
+
+/* Plain names. Without a colour here they would take Obsidian's for uncoloured code, --code-property. */
+.jmlh-variable { --jmlh-base: var(--vault-code-normal, var(--code-normal, #007279)); }
+:where(.theme-light) .jmlh-variable { color: var(--jmlh-name-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-variable { color: var(--jmlh-name-dark, var(--jmlh-base)); }
+
+/* Functions, defined and called */
+.jmlh-def, .jmlh-funccall { --jmlh-base: var(--vault-code-function, var(--code-function, #ff9c1a)); }
+:where(.theme-light) .jmlh-def, :where(.theme-light) .jmlh-funccall { color: var(--jmlh-function-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-def, :where(.theme-dark) .jmlh-funccall { color: var(--jmlh-function-dark, var(--jmlh-base)); }
+
+/* Parameters, and methods in Python */
+.jmlh-property { --jmlh-base: var(--vault-code-property, var(--code-property, #00958f)); }
+:where(.theme-light) .jmlh-property { color: var(--jmlh-parameter-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-property { color: var(--jmlh-parameter-dark, var(--jmlh-base)); }
+
+/* Types: Julia's ::Int. Obsidian has no variable for these, nor for macros. */
+.jmlh-type { --jmlh-base: var(--vault-code-type, #7c8c7f); }
+:where(.theme-light) .jmlh-type { color: var(--jmlh-type-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-type { color: var(--jmlh-type-dark, var(--jmlh-base)); }
+
+/* Macros and decorators: @test */
+.jmlh-meta { --jmlh-base: var(--vault-code-meta, #0c969b); }
+:where(.theme-light) .jmlh-meta { color: var(--jmlh-macro-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-meta { color: var(--jmlh-macro-dark, var(--jmlh-base)); }
+
+/* Keywords */
+.jmlh-keyword { --jmlh-base: var(--vault-code-keyword, var(--code-keyword, #e54a9a)); }
+:where(.theme-light) .jmlh-keyword { color: var(--jmlh-keyword-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-keyword { color: var(--jmlh-keyword-dark, var(--jmlh-base)); }
+
+/* Constants and built-ins: true, false, Inf */
+.jmlh-constant { --jmlh-base: var(--vault-code-important, var(--code-important, #e7a400)); }
+:where(.theme-light) .jmlh-constant { color: var(--jmlh-constant-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-constant { color: var(--jmlh-constant-dark, var(--jmlh-base)); }
+
+/* Numbers */
+.jmlh-number { --jmlh-base: var(--vault-code-value, var(--code-value, #54c6c2)); }
+:where(.theme-light) .jmlh-number { color: var(--jmlh-number-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-number { color: var(--jmlh-number-dark, var(--jmlh-base)); }
+
+/* Text in quotes */
+.jmlh-string, .jmlh-string-2 { --jmlh-base: var(--vault-code-string, var(--code-string, #a9cf00)); }
+:where(.theme-light) .jmlh-string, :where(.theme-light) .jmlh-string-2 { color: var(--jmlh-string-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-string, :where(.theme-dark) .jmlh-string-2 { color: var(--jmlh-string-dark, var(--jmlh-base)); }
+
+/* Operators */
+.jmlh-operator { --jmlh-base: var(--vault-code-operator, var(--code-operator, #ff2424)); }
+:where(.theme-light) .jmlh-operator { color: var(--jmlh-operator-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-operator { color: var(--jmlh-operator-dark, var(--jmlh-base)); }
+
+/* Brackets and commas, and text the parser could not read. No underline: these parsers misjudge some valid code. */
+.jmlh-punctuation, .jmlh-error { --jmlh-base: var(--vault-code-punctuation, var(--code-punctuation, #ff0000)); }
+:where(.theme-light) .jmlh-punctuation, :where(.theme-light) .jmlh-error { color: var(--jmlh-punctuation-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-punctuation, :where(.theme-dark) .jmlh-error { color: var(--jmlh-punctuation-dark, var(--jmlh-base)); }
+
+/* Comments */
+.jmlh-comment { --jmlh-base: var(--vault-code-comment, var(--code-comment, #77aaaaaa)); }
+:where(.theme-light) .jmlh-comment { color: var(--jmlh-comment-light, var(--jmlh-base)); }
+:where(.theme-dark) .jmlh-comment { color: var(--jmlh-comment-dark, var(--jmlh-base)); }
+
+.jmlh-comment { font-style: italic; }
+.jmlh-type { font-weight: 700; }
+.jmlh-upright .jmlh-comment { font-style: normal; }
+.jmlh-light-types .jmlh-type { font-weight: inherit; }
+
+/* ---- settings pages: a grid of cards, each opening one section --------------------------------------
+   Surfaces are the theme's text laid thinly over its page. */
+.jmlh-settings {
+  --jmlh-fill: color-mix(in srgb, var(--text-normal) 5%, transparent);
+  --jmlh-fill2: color-mix(in srgb, var(--text-normal) 10%, transparent);
+  --jmlh-hairline: color-mix(in srgb, var(--text-normal) 10%, transparent);
+}
+.jmlh-intro, .jmlh-lede { color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; margin: 0 0 var(--size-4-3); max-width: 46em; }
+.jmlh-note { color: var(--text-muted); font-size: var(--font-ui-small); line-height: 1.5; padding: 0 0 var(--size-4-3); }
+.jmlh-note.is-warning { color: var(--text-warning); }
+.jmlh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--size-4-3); margin: var(--size-4-3) 0 var(--size-4-6); }
+.jmlh-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: var(--size-4-4); border-radius: 14px; background: var(--jmlh-fill); cursor: pointer; transition: background-color 120ms ease; }
+.jmlh-card:hover { background: var(--jmlh-fill2); }
+.jmlh-card:has(.jmlh-card-name:focus-visible) { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+.jmlh-card-top { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 24px; }
+.jmlh-card-icon, .jmlh-title-icon { flex: none; display: inline-flex; color: var(--text-muted); }
+.jmlh-card-icon svg, .jmlh-title-icon svg { width: 20px; height: 20px; }
+.jmlh-settings button.jmlh-card-name { flex: 1 1 auto; justify-content: flex-start; min-width: 0; height: auto; padding: 0; border: 0; background: none; box-shadow: none; outline: none; color: var(--text-normal); font-size: var(--font-ui-medium); font-weight: var(--font-semibold); line-height: 1.3; text-align: start; white-space: normal; overflow-wrap: anywhere; cursor: inherit; }
+.jmlh-card-desc { font-size: var(--font-ui-small); color: var(--text-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.jmlh-card-now { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 4px; min-height: 22px; font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.jmlh-card.is-off :is(.jmlh-card-icon, .jmlh-card-desc) { opacity: 0.6; }
+.jmlh-swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--jmlh-swatch); box-shadow: inset 0 0 0 1px var(--jmlh-hairline); }
+.jmlh-swatch + span:not(.jmlh-swatch) { margin-inline-start: 4px; }
+.jmlh-switch { flex: none; }
+.jmlh-switch:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+
+.jmlh-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-4-2) var(--size-4-4); margin-bottom: var(--size-4-2); }
+.jmlh-settings button.jmlh-back { display: inline-flex; align-items: center; gap: 4px; height: auto; padding: 4px 10px 4px 6px; font-size: var(--font-ui-small); }
+.jmlh-back svg { width: 16px; height: 16px; }
+.jmlh-title { flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 20px; font-weight: var(--font-semibold); }
+.jmlh-subhead { margin-top: var(--size-4-4); }
+.jmlh-body > .jmlh-subhead:first-child { margin-top: 0; }
+.jmlh-reset-row { margin-top: var(--size-4-6); }
+
+/* ---- colours: one kind to a row ---- */
+.jmlh-row .setting-item-control { flex-wrap: nowrap; align-items: center; gap: 8px; }
+.jmlh-values { display: flex; align-items: center; gap: 14px; }
+.jmlh-colour { display: inline-flex; align-items: center; gap: 8px; }
+.jmlh-unit { font-size: var(--font-ui-smaller); color: var(--text-muted); }
+.jmlh-row .extra-setting-button.is-idle { visibility: hidden; }
+
+/* ---- the sample ---- */
+.jmlh-sample { margin: var(--size-4-3) 0 var(--size-4-4); border-radius: 14px; background: var(--code-background); box-shadow: inset 0 0 0 1px var(--jmlh-hairline); overflow: hidden; }
+.jmlh-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 0; }
+.jmlh-settings button.jmlh-tab { height: auto; padding: 4px 10px; border: 0; border-radius: 8px; background: none; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.jmlh-settings button.jmlh-tab:hover { color: var(--text-normal); }
+.jmlh-settings button.jmlh-tab.is-active { background: var(--jmlh-fill2); color: var(--text-normal); }
+.jmlh-settings button.jmlh-tab:focus-visible, .jmlh-code:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
+/* As tall as the longest sample, so changing the language does not move the page. */
+.jmlh-code { margin: 0; padding: 10px 22px 18px; min-height: calc(8 * 1.6em + 28px); box-sizing: border-box; overflow-x: auto; font-family: var(--font-monospace); font-size: var(--code-size, 13px); line-height: 1.6; color: var(--code-normal); white-space: pre; tab-size: 4; user-select: text; }

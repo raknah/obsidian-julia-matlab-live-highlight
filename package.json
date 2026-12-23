@@ -1,0 +1,25 @@
+{
+  "name": "obsidian-julia-matlab-live-highlight",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Colours Julia, MATLAB, Python, R and SQL code blocks in Obsidian while you edit.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test tests/*.test.ts",
+    "check": "npm run lint && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
+    "obsidian": "1.16.0",
+    "typescript": "7.1.2"
+  }
+}
