@@ -121,3 +121,6 @@
 .jmlh-settings button.jmlh-tab:focus-visible, .jmlh-code:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -2px; }
 /* As tall as the longest sample, so changing the language does not move the page. */
 .jmlh-code { margin: 0; padding: 10px 22px 18px; min-height: calc(8 * 1.6em + 28px); box-sizing: border-box; overflow-x: auto; font-family: var(--font-monospace); font-size: var(--code-size, 13px); line-height: 1.6; color: var(--code-normal); white-space: pre; tab-size: 4; user-select: text; }
+
+/* The second <body> the settings page asks for a theme's colour: never drawn. */
+.jmlh-probe { display: none !important; }

@@ -2,7 +2,7 @@
  * The settings page: a sample of code, then a card each for languages, colours and details. The sample is read by the
  * same code as the editor, so it shows exactly what a note will look like. Every change applies at once.
  */
-import { App, Setting, debounce } from 'obsidian';
+import { App, Setting, debounce, requireApiVersion } from 'obsidian';
 import type LiveHighlight from './main.ts';
 import { PagedTab, type Card } from './pages.ts';
 import { ALL_KINDS, KINDS, colourStyle, countColours, styleClasses, type Kind, type Mode, type Options } from './options.ts';
@@ -23,7 +23,7 @@ export class HighlightTab extends PagedTab {
   /** Draws the sample again without redrawing the page, so a colour picker stays open while it moves. */
   private repaint: () => void = () => {};
 
-  constructor(app: App, plugin: LiveHighlight) { super(app, plugin); this.plugin_ = plugin; this.icon = 'code-2'; }
+  constructor(app: App, plugin: LiveHighlight) { super(app, plugin); this.plugin_ = plugin; if (requireApiVersion('1.11.0')) this.icon = 'code-2'; }
 
   private get o(): Options { return this.plugin_.options; }
   private change(patch: Partial<Options>): Promise<void> { const done = this.plugin_.change(patch); this.repaint(); return done; }
@@ -151,7 +151,7 @@ export class HighlightTab extends PagedTab {
   private inUse(k: Kind, mode: Mode): string {
     const body = document.body, el = body.appendChild(document.createElement('body'));
     el.className = `${body.className.replace(/\btheme-(light|dark)\b/g, '')} theme-${mode}`;
-    el.style.display = 'none';
+    el.addClass('jmlh-probe');
     el.style.color = k.base;
     const colour = getComputedStyle(el).color;
     el.remove();
