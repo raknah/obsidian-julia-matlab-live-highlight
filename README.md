@@ -1,4 +1,4 @@
-# Julia & MATLAB Live Highlight
+# Julia and MATLAB Live Highlight
 
 Colours the code blocks in your [Obsidian](https://obsidian.md) notes while you edit them: **Julia, MATLAB/Octave, Python, R and SQL**, in the colours of your theme or your own.
 
@@ -28,7 +28,7 @@ Needs Obsidian 1.8.7 or later.
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](../../releases/latest).
 2. Put them in `<your vault>/.obsidian/plugins/julia-matlab-live-highlight/`.
-3. Restart Obsidian and turn on **Julia & MATLAB Live Highlight** in *Settings > Community plugins*.
+3. Restart Obsidian and turn on **Julia and MATLAB Live Highlight** in *Settings > Community plugins*.
 
 With [BRAT](https://github.com/TfTHacker/obsidian42-brat), use *Add beta plugin* and this repository's address in place of steps 1 and 2.
 
