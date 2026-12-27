@@ -8,6 +8,8 @@ Colours the code blocks in your [Obsidian](https://obsidian.md) notes while you 
 
 [What it adds](#what-it-adds) · [Install](#install) · [Use it](#use-it) · [Settings](#settings) · [For CSS snippets](#for-css-snippets) · [Limits](#limits) · [Development](#development)
 
+![A small model of a neuron is typed in Julia, and each word takes its colour as it is finished](images/code.gif)
+
 ## What it adds
 
 Obsidian colours code with one engine in Reading view and another while you edit. The second knows fewer languages and fewer kinds of word. This plugin adds, while you edit:

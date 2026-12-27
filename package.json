@@ -1,6 +1,6 @@
 {
   "name": "obsidian-julia-matlab-live-highlight",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Colours Julia, MATLAB, Python, R and SQL code blocks in Obsidian while you edit.",
   "license": "MIT",

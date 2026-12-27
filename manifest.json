@@ -1,7 +1,7 @@
 {
   "id": "julia-matlab-live-highlight",
   "name": "Julia and MATLAB Live Highlight",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minAppVersion": "1.8.7",
   "description": "Colours Julia, MATLAB, Python, R and SQL code blocks while you edit, in the colours of your theme or your own.",
   "author": "Aswinshankar Sivalingam",
