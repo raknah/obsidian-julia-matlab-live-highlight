@@ -2,6 +2,8 @@
 
 Colours the code blocks in your [Obsidian](https://obsidian.md) notes while you edit them: **Julia, MATLAB/Octave, Python, R and SQL**, in the colours of your theme or your own.
 
+**[See it in use](https://raknah.github.io/entropic/live-highlight.html)**: a comparison with the plugin and without it, and the same colours in every language.
+
 ![MATLAB and Python in Live Preview, without the plugin and with it](images/before-after.jpg)
 
 *Left: Obsidian alone. Right: with the plugin.*
